@@ -1,0 +1,23 @@
+{
+  "command": [
+    "pwsh",
+    "-NoProfile",
+    "-File",
+    "app.ps1"
+  ],
+  "expected": {
+    "missing": [
+      "show/cover.png"
+    ],
+    "unexpected": [
+      "show/notes.txt"
+    ],
+    "size_conflicts": [
+      {
+        "path": "show/audio.wav",
+        "expected": 5500,
+        "received": 5000
+      }
+    ]
+  }
+}

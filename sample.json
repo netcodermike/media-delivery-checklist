@@ -1,0 +1,10 @@
+{
+  "expected": {
+    "show/audio.wav": 5500,
+    "show/cover.png": 400
+  },
+  "received": {
+    "show\\audio.wav": 5000,
+    "show/notes.txt": 22
+  }
+}
