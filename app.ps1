@@ -24,6 +24,7 @@ function Invoke-Analysis($data) {
         }
     }
     @{
+        matched_files = @($expected.Keys | Where-Object { $received.ContainsKey($_) -and $received[$_] -eq $expected[$_] } | Sort-Object)
         missing = @($expected.Keys | Where-Object { !$received.ContainsKey($_) } | Sort-Object)
         unexpected = @($received.Keys | Where-Object { !$expected.ContainsKey($_) } | Sort-Object)
         size_conflicts = @($sizeConflicts | Where-Object { $null -ne $_ })
@@ -31,7 +32,7 @@ function Invoke-Analysis($data) {
 }
 
 try {
-    $payload = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable
+    $payload = Get-Content -LiteralPath $InputPath -Raw | ConvertFrom-Json -AsHashtable -NoEnumerate
     if ($payload -isnot [System.Collections.IDictionary]) { throw 'Input must be a JSON object' }
     Invoke-Analysis $payload | ConvertTo-Json -Depth 30 -Compress
 } catch {
